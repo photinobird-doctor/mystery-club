@@ -1,0 +1,47 @@
+# 把 web/ 目录发布到 GitHub Pages
+#
+# 为什么用 Actions 而不是「从分支发布」：
+#   1. 站点在 web/ 子目录里，而不是仓库根目录，分支发布只能选 / 或 /docs
+#   2. upload-pages-artifact 直接打包目录，不经过 Jekyll，
+#      所以不需要 .nojekyll，也不会被 Jekyll 吞掉下划线开头的文件
+#
+# 首次部署前需要在仓库 Settings → Pages → Source 里选 "GitHub Actions"（只需一次）
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只跑一个部署，新的顶掉排队中的
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+
+      - name: 打包 web/ 目录
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+      - name: 发布
+        id: deployment
+        uses: actions/deploy-pages@v4

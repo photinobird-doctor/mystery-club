@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d1c">
+  <meta name="format-detection" content="telephone=no">
+
+  <title>ABC推理社</title>
+
+  <link rel="icon" href="assets/img/badge-96.png">
+
+  <!-- 主题必须在样式加载前定下来，否则会闪一下白 -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('mc-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)
+          ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+  <div class="shell">
+
+    <!-- 顶栏：桌面常驻 -->
+    <header class="topnav">
+      <a class="brand" href="#/today" data-nav="/today">
+        <img class="brand-mark" src="assets/img/badge-disc.png" alt="ABC推理社徽章" width="40" height="40">
+        <span class="brand-text">ABC推理社</span>
+      </a>
+      <nav class="nav" id="mainnav"></nav>
+      <div class="user">
+        <span class="streak" id="streakPill" data-nav="/me">连续 0 天</span>
+        <button class="theme" id="themeBtn" aria-label="切换白天 / 黑夜">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.6" stroke-linecap="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <span id="themeLabel">黑夜</span>
+        </button>
+        <div class="avatar" id="avatar">无</div>
+      </div>
+    </header>
+
+    <!-- 页面都渲染进这里 -->
+    <main id="view" class="page"></main>
+
+  </div>
+
+  <!-- 手机底栏（桌面隐藏，CSS 控制） -->
+  <nav id="tabbar" class="tabbar"></nav>
+
+  <!-- 轻提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:24px;text-align:center">这个页面需要开启 JavaScript 才能运行。</p>
+  </noscript>
+
+  <!-- ============================================================
+       加载顺序很重要：
+       1. 配置  2. 状态  3. 数据  4. 组件  5. 路由
+       6. 页面  （页面加载时会自动把路由注册进 router）
+       7. 启动  （必须最后）
+       ============================================================ -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/router.js"></script>
+
+  <script src="assets/js/views/today.js"></script>
+  <script src="assets/js/views/library.js"></script>
+  <script src="assets/js/views/rank.js"></script>
+  <script src="assets/js/views/me.js"></script>
+  <script src="assets/js/views/case.js"></script>
+  <script src="assets/js/views/dev.js"></script>
+
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>

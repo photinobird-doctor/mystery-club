@@ -1,0 +1,104 @@
+/* ============================================================
+   tokens.css —— 设计变量（整个网站的"词典"）
+   两套主题共用同一批名字，只换值。
+   配色来自社团徽章：海军蓝 #202070 + 橙 #e08000
+   ============================================================ */
+
+/* ---------- 黑夜：海军蓝 ---------- */
+:root,
+[data-theme="dark"] {
+  --bg:            #0b0d1c;
+  --bg-glow:       rgba(224, 128, 0, 0.07);
+
+  --panel:         #141834;
+  --panel-2:       #1a1f42;
+  --line:          #2a3060;
+  --line-soft:     #1d2348;
+
+  --text:          #ece9e2;
+  --dim:           #b0b4c8;
+  --muted:         #7b82a3;
+  --faint:         #4a5178;
+
+  --accent:        #f08a1e;
+  --accent-text:   #1a1204;
+  --accent-soft:   rgba(240, 138, 30, 0.12);
+  --accent-line:   rgba(240, 138, 30, 0.42);
+
+  --seal:          #d9603a;
+  --seal-soft:     rgba(217, 96, 58, 0.72);
+  --watermark:     #252c58;
+  --grid-line:     rgba(255, 255, 255, 0.025);
+
+  --ok:            #6f9a78;
+  --ok-soft:       rgba(111, 154, 120, 0.12);
+}
+
+/* ---------- 白天：纸白 ---------- */
+[data-theme="light"] {
+  --bg:            #f5f2ea;
+  --bg-glow:       rgba(32, 32, 112, 0.05);
+
+  --panel:         #fdfbf5;
+  --panel-2:       #f0ece0;
+  --line:          #ddd6c6;
+  --line-soft:     #e7e1d3;
+
+  --text:          #1a1c33;
+  --dim:           #3f4260;
+  --muted:         #7a7b8c;
+  --faint:         #b3ae9e;
+
+  --accent:        #b3560b;
+  --accent-text:   #fffaf3;
+  --accent-soft:   rgba(179, 86, 11, 0.08);
+  --accent-line:   rgba(179, 86, 11, 0.40);
+
+  --seal:          #a8481f;
+  --seal-soft:     rgba(168, 72, 31, 0.72);
+  --watermark:     #e6dfcd;
+  --grid-line:     rgba(32, 32, 112, 0.05);
+
+  --ok:            #4f7d58;
+  --ok-soft:       rgba(79, 125, 88, 0.10);
+}
+
+:root {
+  /* ---------- 字体 ---------- */
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --font-sans:  -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono:  "Cascadia Mono", Consolas, "JetBrains Mono", monospace;
+
+  /* ---------- 字号阶梯 ---------- */
+  --fs-xs:   11px;
+  --fs-sm:   12.5px;
+  --fs-md:   14px;
+  --fs-lg:   15px;
+  --fs-xl:   17px;
+  --fs-2xl:  21px;
+  --fs-3xl:  27px;
+  --fs-4xl:  44px;
+
+  /* ---------- 间距（只用 4 的倍数） ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* ---------- 圆角 ---------- */
+  --r-sm:   7px;
+  --r-md:   11px;
+  --r-lg:   16px;
+  --r-xl:   22px;
+  --r-full: 999px;
+
+  /* ---------- 布局 ---------- */
+  --page-max: 1180px;
+  --gutter:   32px;
+  --tabbar-h: 58px;
+}
